@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Profil Nabil</title>
+
+  <style>
+    body {
+      background-color: #ffd1dc; /* pink muda */
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      color: #333;
+    }
+
+    .card {
+      background: #ff8fb1; /* pink tua */
+      border-radius: 18px;
+      padding: 20px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    img.profile {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border: 3px solid white;
+    }
+
+    h1 {
+      font-size: 34px;
+      margin-bottom: 15px;
+      color: white;
+    }
+
+    p {
+      text-align: left;
+      margin: 6px 0;
+      color: white;
+    }
+
+    .label {
+      font-weight: bold;
+    }
+
+    button {
+      background-color: #ff4f8b;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 10px;
+      width: 100%;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .pacar {
+      display: none;
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .pacar img {
+      width: 150px;
+      border-radius: 15px;
+      margin-bottom: 5px;
+    }
+
+    .nama-pacar {
+      font-weight: bold;
+      font-size: 18px;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <!-- FOTO PROFIL -->
+    <img src="fotoku.jpg" class="profile">
+
+    <!-- NAMA -->
+    <h1>Nabil</h1>
+
+    <!-- DATA DIRI -->
+    <p><span class="label">Umur:</span> <span id="umur"></span> tahun</p>
+    <p><span class="label">Tanggal lahir:</span> 24 Desember 2008</p>
+    <p><span class="label">Tempat tinggal:</span> Desa Sungai Pinang</p>
+
+    <p><span class="label">Status:</span> Pelajar</p>
+    <p>Selain pelajar aku juga punya pacar yang cantik banget 😘🥰♥️🩷</p>
+
+    <!-- TOMBOL DI SINI (SESUAI MAU KAMU) -->
+    <button onclick="togglePacar()">🔽 Penasaran yaa ini orangnya</button>
+
+    <!-- FOTO PACAR -->
+    <div class="pacar" id="pacar">
+      <img src="pacar.jpg">
+      <div class="nama-pacar">SHELIN</div>
+    </div>
+
+    <p><span class="label">Tentang aku:</span> Aku orangnya malu an,lembut,asik ke orang tertentu,banyak lah pokoknya wkwkwk</p>
+    <p><span class="label">Makanan favorit:</span> seblak dan mie ayam</p>
+    <p><span class="label">Minuman favorit:</span> kopi susu</p>
+
+  </div>
+
+  <!-- SCRIPT UMUR OTOMATIS -->
+  <script>
+    const tanggalLahir = new Date("2008-10-10"); // ganti kalau perlu
+    const hariIni = new Date();
+
+    let umur = hariIni.getFullYear() - tanggalLahir.getFullYear();
+    const bulan = hariIni.getMonth() - tanggalLahir.getMonth();
+
+    if (bulan < 0 || (bulan === 0 && hariIni.getDate() < tanggalLahir.getDate())) {
+      umur--;
+    }
+
+    document.getElementById("umur").textContent = umur;
+
+    function togglePacar() {
+      const pacar = document.getElementById("pacar");
+      pacar.style.display = pacar.style.display === "none" ? "block" : "none";
+    }
+  </script>
+
+</body>
+</html>
